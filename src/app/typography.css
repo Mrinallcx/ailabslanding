@@ -1,0 +1,124 @@
+:root {
+  --font-messina: var(--font-geist-sans), "Geist", "Helvetica Neue", Helvetica,
+    Arial, sans-serif;
+  --font-messina-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo,
+    monospace;
+}
+
+html,
+body {
+  font-family: var(--font-geist-sans), "Geist", sans-serif;
+}
+
+#plank-page h1,
+#plank-page h2,
+#plank-page h3,
+#plank-page .h-display {
+  font-family: var(--font-headline), var(--font-geist-sans), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+#plank-page #top h1 .hero-headline {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  column-gap: 0.28em;
+  row-gap: 0.08em;
+  text-align: center;
+}
+
+#plank-page #top h1 .hero-headline__static {
+  white-space: nowrap;
+}
+
+#plank-page #top h1 .hero-rotate {
+  display: inline-grid;
+  vertical-align: baseline;
+  text-align: left;
+}
+
+#plank-page #top h1 .hero-rotate__sizer,
+#plank-page #top h1 .hero-rotate__word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  line-height: inherit;
+}
+
+#plank-page #top h1 .hero-rotate__sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#plank-page #top h1 .hero-rotate__word {
+  transition: opacity 0.6s ease-in-out;
+}
+
+.site-logo {
+  text-decoration: none;
+}
+
+.site-logo__inner {
+  --logo-mark-size: 2.5rem;
+  --logo-full-height: 2.909rem;
+  --logo-full-width: 5.692rem;
+
+  position: relative;
+  display: block;
+  height: var(--logo-mark-size);
+  width: var(--logo-mark-size);
+  overflow: hidden;
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-logo:hover .site-logo__inner,
+.site-logo:focus-visible .site-logo__inner {
+  width: var(--logo-full-width);
+}
+
+.site-logo__mark,
+.site-logo__full {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: auto;
+  object-fit: contain;
+  transform: translateY(-50%);
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-logo__mark {
+  height: var(--logo-mark-size);
+  opacity: 1;
+}
+
+.site-logo__full {
+  height: var(--logo-full-height);
+  opacity: 0;
+}
+
+.site-logo:hover .site-logo__mark,
+.site-logo:focus-visible .site-logo__mark {
+  opacity: 0;
+}
+
+.site-logo:hover .site-logo__full,
+.site-logo:focus-visible .site-logo__full {
+  opacity: 1;
+}
+
+.footer-logo__img {
+  display: block;
+  height: 2.75rem;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-logo__inner,
+  .site-logo__mark,
+  .site-logo__full {
+    transition: none;
+  }
+}
