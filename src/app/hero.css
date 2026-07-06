@@ -1,0 +1,79 @@
+/* Hero background fade overlay — soft vignette over decorative backgrounds */
+
+#plank-page #top {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#plank-page #top .hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+#plank-page #top .hero-grid__canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #fff;
+}
+
+#plank-page #top .hero-bg {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+#plank-page #top .hero-bg__radial {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    52% 40% at 50% 50%,
+    #fff 31.73%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+#plank-page #top .hero-bg__top {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 16rem;
+  background: linear-gradient(
+    to bottom,
+    #fff 0%,
+    rgba(255, 255, 255, 0.6) 40%,
+    transparent 100%
+  );
+}
+
+#plank-page #top .hero-bg__left {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 6rem;
+  background: linear-gradient(to right, #fff, transparent);
+}
+
+#plank-page #top .hero-bg__right {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 6rem;
+  background: linear-gradient(to left, #fff, transparent);
+}
+
+#plank-page #top .hero-bg__bottom {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 10rem;
+  background: linear-gradient(to top, #fff, transparent);
+}
+
+#plank-page #top .container-site {
+  position: relative;
+  z-index: 10;
+}

@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { HeroGridBackground } from "@/components/HeroGridBackground";
 import { PageEffects } from "@/components/PageEffects";
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <>
       <div id="plank-page" dangerouslySetInnerHTML={{ __html: html }} />
+      <HeroGridBackground />
       <PageEffects />
     </>
   );

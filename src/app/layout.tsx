@@ -5,6 +5,7 @@ import "./plank.css";
 import "./typography.css";
 import "./cta.css";
 import "./carousel.css";
+import "./hero.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
