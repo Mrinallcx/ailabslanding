@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { SeoJsonLd } from "@/components/SeoJsonLd";
+import { SITE_URL } from "@/lib/site-url";
 import "./plank.css";
 import "./typography.css";
 import "./cta.css";
@@ -24,16 +26,77 @@ const fkRaster = localFont({
   weight: "400",
 });
 
+const SITE_TITLE = "LCX AI Labs | The Financial Layer for Autonomous AI";
+const SITE_DESCRIPTION =
+  "LCX AI Labs is the AI innovation unit of LCX. The financial layer for autonomous AI: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.";
+const OG_DESCRIPTION =
+  "The financial layer for autonomous AI. AI products for humans and AI agents, by the AI innovation unit of LCX.";
+
 export const metadata: Metadata = {
-  title: "LCX Ai Lab | Financial Intelligence with AI",
-  description:
-    "Building the future of financial intelligence with AI models, autonomous agents, and production-ready applications.",
-  openGraph: {
-    title: "LCX Ai Lab | Financial Intelligence with AI",
-    description:
-      "Building the future of financial intelligence with AI models, autonomous agents, and production-ready applications.",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | LCX AI Labs",
   },
+  description: SITE_DESCRIPTION,
+  applicationName: "LCX AI Labs",
+  authors: [{ name: "LCX AI Labs" }],
+  creator: "LCX AI Labs",
+  publisher: "LCX AI Labs",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "LCX AI Labs",
+    title: SITE_TITLE,
+    description: OG_DESCRIPTION,
+    images: [
+      {
+        url: "/assets/img/og.png",
+        width: 1200,
+        height: 630,
+        alt: "LCX AI Labs. The Financial Layer for Autonomous AI.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@lcx",
+    title: SITE_TITLE,
+    description: OG_DESCRIPTION,
+    images: ["/assets/img/og.png"],
+  },
+  icons: {
+    icon: [
+      { url: "/assets/img/favicon.svg", type: "image/svg+xml" },
+      {
+        url: "/assets/img/favicon-32.png",
+        sizes: "32x32",
+        type: "image/png",
+      },
+    ],
+    apple: "/assets/img/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
+  category: "technology",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#001B59",
 };
 
 export default function RootLayout({
@@ -46,7 +109,10 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${fkRaster.variable}`}
     >
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <SeoJsonLd />
+        {children}
+      </body>
     </html>
   );
 }

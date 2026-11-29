@@ -1,0 +1,21 @@
+{
+  "name": "LCX AI Labs",
+  "short_name": "LCX AI Labs",
+  "description": "The financial layer for autonomous AI. AI products for humans and AI agents, by the AI innovation unit of LCX.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f7f9ff",
+  "theme_color": "#001B59",
+  "icons": [
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
