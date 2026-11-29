@@ -8,6 +8,7 @@ import "./typography.css";
 import "./cta.css";
 import "./carousel.css";
 import "./hero.css";
+import "./site-nav.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,11 +27,11 @@ const fkRaster = localFont({
   weight: "400",
 });
 
-const SITE_TITLE = "LCX AI Labs | The Financial Layer for Autonomous AI";
+const SITE_TITLE = "LCX AI Labs | Intelligent Finance for Humans & Agents";
 const SITE_DESCRIPTION =
-  "LCX AI Labs is the AI innovation unit of LCX. The financial layer for autonomous AI: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.";
+  "LCX AI Labs is the AI innovation unit of LCX. Intelligent finance infrastructure for humans and agents: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.";
 const OG_DESCRIPTION =
-  "The financial layer for autonomous AI. AI products for humans and AI agents, by the AI innovation unit of LCX.";
+  "Intelligent finance for humans and AI agents, by the AI innovation unit of LCX.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -67,9 +68,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/assets/img/og.png",
-        width: 1200,
-        height: 630,
-        alt: "LCX AI Labs. The Financial Layer for Autonomous AI.",
+        width: 1024,
+        height: 701,
+        alt: "LCX AI Labs. Intelligent finance for humans and AI agents.",
       },
     ],
   },

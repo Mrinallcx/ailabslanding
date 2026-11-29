@@ -108,11 +108,27 @@ body {
   opacity: 1;
 }
 
+.footer-logo {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
 .footer-logo__img {
   display: block;
   height: 2.75rem;
   width: auto;
   object-fit: contain;
+}
+
+.site-logo__suffix,
+.footer-logo__suffix {
+  color: #001b59;
+  font-family: var(--font-messina-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

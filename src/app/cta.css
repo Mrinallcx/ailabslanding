@@ -1,3 +1,11 @@
+:root {
+  --cta-height: 34px;
+  --cta-height-sm: 30px;
+  --cta-pad-x: 20px;
+  --cta-pad-x-sm: 16px;
+  --cta-radius: 0;
+}
+
 #plank-page {
   --cta-blue: #2323ff;
   --cta-blue-hover: #1a1ac7;
@@ -28,12 +36,13 @@
 }
 
 #plank-page .cta-primary {
-  height: 42px;
-  padding: 0 28px;
-  border-radius: 21px;
+  height: var(--cta-height);
+  min-height: var(--cta-height);
+  padding: 0 var(--cta-pad-x);
+  border-radius: var(--cta-radius);
   background-color: var(--cta-blue);
   color: #fff;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1;
   box-shadow:
     rgba(35, 35, 255, 0.12) 0 1px 2px,
@@ -52,19 +61,21 @@
 }
 
 #plank-page .cta-primary--sm {
-  height: 36px;
-  padding: 0 22px;
-  font-size: 13.5px;
-  border-radius: 18px;
+  height: var(--cta-height-sm);
+  min-height: var(--cta-height-sm);
+  padding: 0 var(--cta-pad-x-sm);
+  font-size: 13px;
+  border-radius: var(--cta-radius);
 }
 
 #plank-page .cta-secondary {
-  height: 42px;
-  padding: 0 28px;
-  border-radius: 21px;
+  height: var(--cta-height);
+  min-height: var(--cta-height);
+  padding: 0 var(--cta-pad-x);
+  border-radius: var(--cta-radius);
   background-color: var(--cta-blue-light);
   color: var(--cta-blue);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1;
   box-shadow:
     rgba(35, 35, 255, 0.06) 0 1px 2px,

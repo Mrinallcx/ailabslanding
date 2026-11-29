@@ -1,38 +1,45 @@
-/* Showcase carousel — taller cards inspired by Google Labs carousel layout */
+/* Showcase + future-product carousels — taller cards inspired by Google Labs carousel layout */
 
-#showcase .showcase-card {
+#showcase .showcase-card,
+#future-products .showcase-card {
   width: 240px;
   min-height: 22rem;
 }
 
-#showcase .showcase-card__media {
+#showcase .showcase-card__media,
+#future-products .showcase-card__media {
   aspect-ratio: 5 / 4;
   min-height: 200px;
   flex-shrink: 0;
 }
 
-#showcase .showcase-card__media img {
+#showcase .showcase-card__media img,
+#future-products .showcase-card__media img {
   object-fit: cover;
   object-position: top center;
 }
 
 @media (min-width: 640px) {
-  #showcase .showcase-card {
+  #showcase .showcase-card,
+  #future-products .showcase-card {
     width: 320px;
   }
 
-  #showcase .showcase-card__media {
+  #showcase .showcase-card__media,
+  #future-products .showcase-card__media {
     min-height: 220px;
   }
 }
 
 @media (min-width: 768px) {
-  #showcase .showcase-card {
+  #showcase .showcase-card,
+  #future-products .showcase-card {
     width: 360px;
     min-height: 24rem;
   }
 
-  #showcase .showcase-card__media {
+  #showcase .showcase-card__media,
+  #future-products .showcase-card__media {
     min-height: 240px;
   }
 }

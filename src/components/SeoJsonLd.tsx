@@ -17,7 +17,7 @@ const structuredData = {
       },
       image: `${SITE_URL}/assets/img/og.png`,
       description:
-        "LCX AI Labs is the AI innovation unit of LCX. The financial layer for autonomous AI: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.",
+        "LCX AI Labs is the AI innovation unit of LCX. Intelligent finance infrastructure for humans and agents: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.",
       slogan: "The Financial Layer for Autonomous AI.",
       foundingDate: "2025-03",
       parentOrganization: {
@@ -44,7 +44,7 @@ const structuredData = {
       name: "LCX AI Labs",
       alternateName: "LCX.ai",
       description:
-        "LCX AI Labs is the AI innovation unit of LCX. The financial layer for autonomous AI: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.",
+        "LCX AI Labs is the AI innovation unit of LCX. Intelligent finance infrastructure for humans and agents: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.",
       inLanguage: "en",
       publisher: {
         "@id": `${SITE_URL}/#organization`,
@@ -57,7 +57,7 @@ const structuredData = {
       name: "LCX AI Labs | The Financial Layer for Autonomous AI",
       headline: "The Financial Layer for Autonomous AI.",
       description:
-        "LCX AI Labs is the AI innovation unit of LCX. The financial layer for autonomous AI: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.",
+        "LCX AI Labs is the AI innovation unit of LCX. Intelligent finance infrastructure for humans and agents: AI trading, LCX Liberty DEX, developer infrastructure and PayAgent.",
       inLanguage: "en",
       isPartOf: {
         "@id": `${SITE_URL}/#website`,
@@ -68,8 +68,8 @@ const structuredData = {
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: `${SITE_URL}/assets/img/og.png`,
-        width: 1200,
-        height: 630,
+        width: 1024,
+        height: 701,
       },
     },
   ],
