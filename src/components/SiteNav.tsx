@@ -201,13 +201,6 @@ export function SiteNav() {
           </Link>
 
           <div className="site-nav-actions">
-            <Link
-              href="/lcx-chat"
-              className="cta cta-primary cta-primary--sm hidden md:inline-flex"
-              onClick={close}
-            >
-              Chat
-            </Link>
             <button
               type="button"
               className={`site-nav-menu${open ? " is-on" : ""}`}
@@ -242,9 +235,6 @@ export function SiteNav() {
                 ))}
               </div>
               <div className="site-nav-panel-ctas">
-                <Link href="/lcx-chat" className="site-nav-cta" onClick={close}>
-                  Open LCX Chat
-                </Link>
                 <a
                   href="mailto:support@lcx.com"
                   className="site-nav-cta site-nav-cta-secondary"
