@@ -6,6 +6,46 @@
   min-height: 22rem;
 }
 
+/* Compact pill actions — same vocabulary as the old “Coming soon” badge */
+#showcase .showcase-card__actions {
+  margin-top: auto;
+  margin-bottom: 0.25rem;
+  margin-left: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.25rem 0;
+}
+
+#showcase .showcase-card__cta {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+#showcase .showcase-card__cta:hover {
+  opacity: 0.88;
+}
+
+#showcase .showcase-card__cta--primary {
+  background: #2323ff;
+  color: #fff;
+}
+
+#showcase .showcase-card__cta--secondary {
+  background: #f4f4ff;
+  color: #2323ff;
+}
+
 #showcase .showcase-card__media,
 #future-products .showcase-card__media {
   aspect-ratio: 5 / 4;
@@ -36,6 +76,10 @@
   #future-products .showcase-card {
     width: 360px;
     min-height: 24rem;
+  }
+
+  #showcase .showcase-card__actions {
+    gap: 0.625rem;
   }
 
   #showcase .showcase-card__media,
