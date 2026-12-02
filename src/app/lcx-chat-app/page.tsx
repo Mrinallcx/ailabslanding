@@ -3,19 +3,18 @@ import Link from "next/link";
 import { SiteLayout } from "@/components/SiteLayout";
 import "../content-page.css";
 
-/** Set when the public LCX Chat URL is available. */
-const LCX_CHAT_URL = "#";
+const LCX_CHAT_URL = "/lcx-chat";
 
 export const metadata: Metadata = {
   title: "LCX Chat",
   description:
     "LCX AI Labs’ conversational AI for live markets, crypto, stocks, charts, and sourced research.",
-  alternates: { canonical: "/lcx-chat" },
+  alternates: { canonical: "/lcx-chat-app" },
   openGraph: {
     title: "LCX Chat | LCX AI Labs",
     description:
       "Ask in plain language. Get live markets, charts, and sourced research in one conversation — built for humans and AI agents.",
-    url: "/lcx-chat",
+    url: "/lcx-chat-app",
   },
 };
 

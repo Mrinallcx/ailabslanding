@@ -8,7 +8,7 @@ const MENU_LINKS = [
   { href: "/about", label: "About" },
   { href: "/#showcase", label: "Showcase" },
   { href: "/lcx-ai-labs", label: "LCX AI Labs" },
-  { href: "/lcx-chat", label: "LCX Chat" },
+  { href: "/lcx-chat-app", label: "LCX Chat" },
 ] as const;
 
 const PRODUCT_LINKS = [

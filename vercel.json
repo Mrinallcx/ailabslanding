@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/lcx-chat",
+      "destination": "https://lcx-chat.vercel.app/lcx-chat"
+    },
+    {
+      "source": "/lcx-chat/:path*",
+      "destination": "https://lcx-chat.vercel.app/lcx-chat/:path*"
+    }
+  ]
+}
