@@ -1,12 +1,14 @@
 {
-  "rewrites": [
+  "redirects": [
     {
       "source": "/lcx-chat",
-      "destination": "https://lcx-chat.vercel.app/lcx-chat"
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/lcx-chat/:path*",
-      "destination": "https://lcx-chat.vercel.app/lcx-chat/:path*"
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
