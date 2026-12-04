@@ -12,22 +12,29 @@ function readSharedFragment(name: "cta" | "footer") {
 
 type SiteLayoutProps = {
   children: React.ReactNode;
+  /** Marketing “Finance built for humans…” band before the footer. */
+  includeCtaBand?: boolean;
 };
 
 /**
  * Shared shell for marketing subpages: same navbar, CTA band, and footer as the home page.
  * Add new routes by wrapping page content in `<SiteLayout>`.
  */
-export function SiteLayout({ children }: SiteLayoutProps) {
+export function SiteLayout({
+  children,
+  includeCtaBand = true,
+}: SiteLayoutProps) {
   return (
     <>
       <div id="plank-page">
         <SiteNav />
         <main className="plank-blur-target">{children}</main>
-        <div
-          className="plank-blur-target"
-          dangerouslySetInnerHTML={{ __html: readSharedFragment("cta") }}
-        />
+        {includeCtaBand ? (
+          <div
+            className="plank-blur-target"
+            dangerouslySetInnerHTML={{ __html: readSharedFragment("cta") }}
+          />
+        ) : null}
         <div
           className="plank-blur-target"
           dangerouslySetInnerHTML={{ __html: readSharedFragment("footer") }}

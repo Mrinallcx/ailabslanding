@@ -511,3 +511,107 @@ html.nav-open .plank-blur-target {
     transform: none;
   }
 }
+
+/* Signed-in profile menu */
+.nav-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-profile--loading {
+  display: inline-block;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: rgba(35, 35, 255, 0.08);
+}
+
+.nav-profile__trigger {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+.nav-profile__trigger:focus-visible {
+  outline: 2px solid var(--site-nav-primary);
+  outline-offset: 3px;
+}
+
+.nav-profile__avatar,
+.nav-profile__avatar-img {
+  border-radius: 999px;
+  display: block;
+  height: 2.25rem;
+  object-fit: cover;
+  width: 2.25rem;
+}
+
+.nav-profile__avatar {
+  align-items: center;
+  background: linear-gradient(135deg, #2323ff 0%, #4b4bff 100%);
+  color: #fff;
+  display: flex;
+  font-size: 0.75rem;
+  font-weight: 600;
+  justify-content: center;
+}
+
+.nav-profile__menu {
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+  display: grid;
+  min-width: 10.5rem;
+  opacity: 0;
+  padding: 0.35rem;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  transform: translateY(-4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+  z-index: 60;
+}
+
+.nav-profile.is-open .nav-profile__menu,
+.nav-profile:hover .nav-profile__menu,
+.nav-profile:focus-within .nav-profile__menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.nav-profile__item {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: #0f172a;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 0.55rem 0.65rem;
+  text-align: left;
+  text-decoration: none;
+  width: 100%;
+}
+
+.nav-profile__item:hover {
+  background: rgba(35, 35, 255, 0.06);
+}
+
+.nav-profile__item--danger {
+  color: #b91c1c;
+}
+
+.nav-profile__item--danger:hover {
+  background: rgba(239, 68, 68, 0.08);
+}

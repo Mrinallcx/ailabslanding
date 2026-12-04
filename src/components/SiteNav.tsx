@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { NavProfileMenu } from "@/components/auth/NavProfileMenu";
 
 const MENU_LINKS = [
   { href: "/", label: "Home" },
@@ -9,6 +10,8 @@ const MENU_LINKS = [
   { href: "/#showcase", label: "Showcase" },
   { href: "/lcx-ai-labs", label: "LCX AI Labs" },
   { href: "/lcx-chat-app", label: "LCX Chat" },
+  { href: "/account", label: "Account" },
+  { href: "/pricing", label: "Pricing" },
 ] as const;
 
 const PRODUCT_LINKS = [
@@ -201,6 +204,7 @@ export function SiteNav() {
           </Link>
 
           <div className="site-nav-actions">
+            <NavProfileMenu onNavigate={close} />
             <button
               type="button"
               className={`site-nav-menu${open ? " is-on" : ""}`}

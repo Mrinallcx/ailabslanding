@@ -1,0 +1,3 @@
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS totp_secret TEXT;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS totp_pending_secret TEXT;
+ALTER TABLE accounts ADD COLUMN IF NOT EXISTS totp_enabled BOOLEAN NOT NULL DEFAULT false;

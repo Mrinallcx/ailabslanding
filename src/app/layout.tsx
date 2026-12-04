@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
+import { SessionProvider } from "@/components/auth/SessionProvider";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SITE_URL } from "@/lib/site-url";
 import "./plank.css";
@@ -9,6 +10,7 @@ import "./cta.css";
 import "./carousel.css";
 import "./hero.css";
 import "./site-nav.css";
+import "./account.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -111,8 +113,10 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${fkRaster.variable}`}
     >
       <body className="antialiased">
-        <SeoJsonLd />
-        {children}
+        <SessionProvider>
+          <SeoJsonLd />
+          {children}
+        </SessionProvider>
       </body>
     </html>
   );

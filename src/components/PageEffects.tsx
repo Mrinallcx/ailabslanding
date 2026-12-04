@@ -45,19 +45,20 @@ export function PageEffects() {
       "h1 .hero-rotate__word",
     );
 
-    let wordIndex = ROTATING_WORDS.indexOf(visibleSpan?.textContent ?? "");
-    if (wordIndex < 0) wordIndex = 0;
+    let interval: number | undefined;
+    if (visibleSpan) {
+      let wordIndex = ROTATING_WORDS.indexOf(visibleSpan.textContent ?? "");
+      if (wordIndex < 0) wordIndex = 0;
 
-    const interval = window.setInterval(() => {
-      if (!visibleSpan) return;
-
-      visibleSpan.style.opacity = "0";
-      window.setTimeout(() => {
-        wordIndex = (wordIndex + 1) % ROTATING_WORDS.length;
-        visibleSpan.textContent = ROTATING_WORDS[wordIndex];
-        visibleSpan.style.opacity = "1";
-      }, 300);
-    }, 2800);
+      interval = window.setInterval(() => {
+        visibleSpan.style.opacity = "0";
+        window.setTimeout(() => {
+          wordIndex = (wordIndex + 1) % ROTATING_WORDS.length;
+          visibleSpan.textContent = ROTATING_WORDS[wordIndex];
+          visibleSpan.style.opacity = "1";
+        }, 300);
+      }, 2800);
+    }
 
     const cleanupPlank = initPlankCharacter(pageRoot);
     const cleanupCarousel = initShowcaseCarousel(pageRoot);
@@ -74,7 +75,7 @@ export function PageEffects() {
 
     return () => {
       observer.disconnect();
-      window.clearInterval(interval);
+      if (interval !== undefined) window.clearInterval(interval);
       cleanupPlank();
       cleanupCarousel();
     };

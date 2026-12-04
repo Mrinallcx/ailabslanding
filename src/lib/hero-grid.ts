@@ -532,12 +532,31 @@ export function initHeroGrid(
     canvas.style.opacity = String(lineOpacity);
   }
 
+  let tabVisible = document.visibilityState !== "hidden";
+
+  function scheduleFrame(): void {
+    if (!reducedMotion && tabVisible) {
+      frameId = requestAnimationFrame(tick);
+    }
+  }
+
   function tick(): void {
     if (ready && lineOpacity < 1) lineOpacity = Math.min(1, lineOpacity + 0.04);
     updateTrail();
     draw();
-    if (!reducedMotion) frameId = requestAnimationFrame(tick);
+    scheduleFrame();
   }
+
+  const onVisibilityChange = () => {
+    tabVisible = document.visibilityState !== "hidden";
+    if (tabVisible && !reducedMotion && frameId === 0) {
+      scheduleFrame();
+    }
+    if (!tabVisible && frameId !== 0) {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+    }
+  };
 
   const onPointerMove = (event: PointerEvent) => {
     if (!event.isPrimary) return;
@@ -571,6 +590,7 @@ export function initHeroGrid(
   window.addEventListener("pointermove", onPointerMove, { passive: true });
   window.addEventListener("pointerdown", onPointerDown, { passive: true });
   window.addEventListener("resize", onResize, { passive: true });
+  document.addEventListener("visibilitychange", onVisibilityChange);
 
   canvas.style.opacity = "0";
   canvas.style.transition = "opacity 0.4s ease-in-out";
@@ -585,10 +605,11 @@ export function initHeroGrid(
     };
     video.addEventListener("loadeddata", onReady, { once: true });
   } else {
-    frameId = requestAnimationFrame(tick);
+    scheduleFrame();
   }
 
   return () => {
+    document.removeEventListener("visibilitychange", onVisibilityChange);
     cancelAnimationFrame(frameId);
     video.removeEventListener("loadeddata", onVideoReady);
     video.removeEventListener("canplay", onVideoReady);
